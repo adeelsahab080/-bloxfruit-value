@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bloxfruit Value</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080e1c;color:#edf4ff;font:16px Arial;padding:20px}header{text-align:center;padding:25px;background:#12243b;border-radius:16px}h1{color:#48d9e9}input,select{padding:12px;border-radius:9px;border:1px solid #345;background:#101c30;color:white;margin:5px;max-width:100%}button{padding:10px;background:#45d6e8;border:0;border-radius:8px;cursor:pointer;font-weight:bold}section{background:#111d30;padding:17px;margin-top:18px;border-radius:14px;overflow:auto}table{width:100%;border-collapse:collapse;margin-top:12px}td,th{text-align:left;padding:12px;border-bottom:1px solid #30415a}.value{color:#ffd166;font-weight:bold}.trade{display:grid;grid-template-columns:1fr 1fr;gap:12px}.side{background:#0a1527;padding:12px;border-radius:10px}.side p{display:flex;justify-content:space-between;gap:8px}.remove{background:#ff7185;color:#111}@media(max-width:550px){.trade{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>BLOXFRUIT VALUE</h1><p>Fruit • Gamepass • Limited • Skins</p><p>Trading Value Calculator</p></header>
+<section><h2>Item Values</h2><input id="search" placeholder="Search items..." oninput="render()"><select id="category" onchange="render()"><option>All</option><option>Fruit</option><option>Gamepass</option><option>Limited</option><option>Skin</option></select><table><thead><tr><th>Item</th><th>Type</th><th>Value</th><th>Add</th></tr></thead><tbody id="list"></tbody></table><p id="updated">Sample data • Not live values</p></section>
+<section><h2>Trade Calculator</h2><div class="trade"><div class="side"><h3>Your Offer</h3><div id="you"></div><h3 id="yt">0</h3></div><div class="side"><h3>Their Offer</h3><div id="them"></div><h3 id="tt">0</h3></div></div><h2 id="result">Add items to compare</h2><button onclick="reset()">Reset Trade</button></section>
+<script>
+let items=[
+["Rocket","Fruit",5000],["Ice","Fruit",550000],["Buddha","Fruit",10000000],["Portal","Fruit",10000000],["Dough","Fruit",30000000],["Kitsune","Fruit",510000000],["2x Money","Gamepass",300000000],["2x Mastery","Gamepass",300000000],["Fruit Notifier","Gamepass",2790000000],["Dark Blade","Gamepass",825000000],["Rabid Dog Blade","Limited",18720000000],["Galaxy Kitsune","Skin",9600000000]
+];
+let you=[],them=[];
+function money(n){return n>=1e9?(n/1e9).toFixed(2)+"B":n>=1e6?(n/1e6).toFixed(1)+"M":n>=1000?(n/1000).toFixed(1)+"K":n}
+function render(){let q=document.getElementById("search").value.toLowerCase(),c=document.getElementById("category").value;document.getElementById("list").innerHTML=items.filter(x=>(c==="All"||x[1]===c)&&x[0].toLowerCase().includes(q)).map((x)=>{let i=items.indexOf(x);return "<tr><td>"+x[0]+"</td><td>"+x[1]+"</td><td class=value>"+money(x[2])+"</td><td><button onclick='add("+i+",0)'>You</button> <button onclick='add("+i+",1)'>Them</button></td></tr>"}).join("")}
+function add(i,s){(s?them:you).push(items[i]);calc()}
+function side(id,arr){document.getElementById(id).innerHTML=arr.map((x,i)=>"<p>"+x[0]+" ("+money(x[2])+") <button class=remove onclick='del(""+id+"","+i+")'>X</button></p>").join("");return arr.reduce((a,x)=>a+x[2],0)}
+function del(id,i){(id==="you"?you:them).splice(i,1);calc()}
+function calc(){let a=side("you",you),b=side("them",them);document.getElementById("yt").textContent=money(a);document.getElementById("tt").textContent=money(b);document.getElementById("result").textContent=!you.length||!them.length?"Add items to compare":Math.abs(a-b)/Math.max(a,b)<.05?"FAIR":a<b?"WIN for you":"LOSS for you"}
+function reset(){you=[];them=[];calc()}
+render();
+</script>
+</body>
+</html>
