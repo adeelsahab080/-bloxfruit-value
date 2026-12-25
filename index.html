@@ -51,45 +51,15 @@ function fruitSlug(name){return name.toLowerCase().replace(/[^a-z0-9]+/g,'-').re
 const wikiFile=(file)=>'https://blox-fruits.fandom.com/wiki/Special:FilePath/'+encodeURIComponent(file);
 const fruitWikiFile=(name)=>wikiFile(name+' Fruit.png');
 const skinArtwork={
-'Doghouse (Frame Break)':'Doghouse (Frame Break) Profile Background.png',
-'Vibe (Frame Break)':'Vibes (Frame Break) Profile Background.png',
-'Galaxy Empyrean Kitsune':'Empyrean Fruit (Galaxy).png',
-'Crimson Kitsune':'Empyrean Fruit.png',
-'Ember West Dragon':'Ember Dragon Fruit (West).png',
-'Parrot':'ParrotMug.png',
-'Meme-Meme Fruit':'Meme Fruit.png',
-'Purple Lightning':'Purple Lightning Fruit.png',
-'Arcsteel Magnet':'Arcsteel Magnet Fruit.png',
-'Super Spirit Pain':'Super Spirit Pain Fruit.png',
-'Runic Fiend Yeti':'Runic Fiend Fruit.png',
-'Divine Portal':'Divine Portal Fruit.png',
-'Red Lightning':'Red Lightning Fruit.png',
-'Fiend Yeti':'Fiend Fruit.png',
-'Werewolf':'Werewolf Fruit.png',
-'Celestial Pain':'Celestial Fruit.png',
-'Sadness Pain':'Sadness Fruit.png',
-'Yellow Lightning':'Yellow Lightning Fruit.png',
-'Green Lightning':'Green Lightning Fruit.png',
-'Starlight Gravity':'Starlight Gravity Fruit.png',
-'Azura Bomb':'Azura Bomb Fruit.png',
-'Nuclear Bomb':'Nuclear Bomb Fruit.png',
-'Thermite Bomb':'Thermite Bomb Fruit.png',
-'Frustration Pain':'Frustration Fruit.png',
-'Eagle Matrix':'Matrix Eagle Fruit.png',
-'Eagle Requiem':'Requiem Eagle Fruit.png',
-'Rose Quartz Diamond':'Rose Quartz Diamond Fruit.png',
-'Emerald Diamond':'Emerald Diamond Fruit.png',
-'Ruby Diamond':'Ruby Diamond Fruit.png',
-'Torment Pain':'Torment Fruit.png',
-'Scarlet Ghost':'Scarlet Ghost Fruit.png',
-'Eagle Glacier':'Glacier Eagle Fruit.png',
-'Celebration Bomb':'Celebration Bomb Fruit.png',
-'Topaz Diamond':'Topaz Diamond Fruit.png',
-'Lime Blade':'Lime Blade Fruit.png',
-'Hellfire Gas':'Hellfire Fruit.png',
-'Permanent Dragon Token':'Dragon Token (Permanent).png',
-'Dragon Token':'Dragon Token (Physical).png',
-'Eclipse':'Dragon (West) Eclipse.png'
+'Frostbound Dragon (North)':'https://bloxfruitsvalues.com/media/bb/bbf31cc36ea808e5f4f35762d64e933f.png?format=webp&v=unmarked-v1&w=512',
+'Ravenous Venom':'https://bloxfruitsvalues.com/media/43/436f0dc35e159c37dcf74d3b05636961.png?format=webp&v=unmarked-v1&w=512',
+'Snow Leopard Tiger':'https://bloxfruitsvalues.com/media/43/43673efca713ca77576a0dca4715c09c.png?format=webp&v=unmarked-v1&w=512',
+'Daydream Portal':'https://bloxfruitsvalues.com/media/b6/b6c4a7561129819faf56df5ba081c170.png?format=webp&v=unmarked-v1&w=512',
+'Sundown Dark':'https://bloxfruitsvalues.com/media/ca/cad3f83a7b7f2bafcc75fc9dc07d3cee.png?format=webp&v=unmarked-v1&w=512',
+'Moonstone Ice':'https://bloxfruitsvalues.com/media/82/82f99eb7f9be10df65ac78b2b3d6c9a1.png?format=webp&v=unmarked-v1&w=512',
+'Bluesteel Rocket':'https://bloxfruitsvalues.com/media/36/36d9d88b190565d5ca9bf01169e31741.png?format=webp&v=unmarked-v1&w=512',
+'Rabid Dog Blade':'https://bloxfruitsvalues.com/media/9f/9f501f55c0e69f9d3472a1df23bd4915.webp?format=webp&v=unmarked-v1&w=512',
+'Doghouse (Frame Break)':'https://bloxfruitsvalues.com/media/aa/aa573a9e5d42e8f5a2c2c8594d6a8686.webp?format=webp&v=unmarked-v1&w=512'
 };
 const passArtwork={
 '2x Money':'BadgeMoneyx2.png','2x Mastery':'BadgeMasteryx2.png','2x Boss Drops':'BadgeBossDrops.png',
@@ -111,7 +81,7 @@ const skinBase={
 function artworkURL(kind,name){
  if(kind==='fruit') return 'https://fruityblox.com/images/fruits/'+fruitSlug(name)+'.webp';
  if(kind==='pass') return wikiFile(passArtwork[name]||'BadgeFruitNotifier.png');
- if(kind==='skin') return skinArtwork[name]?wikiFile(skinArtwork[name]):'';
+ if(kind==='skin') return skinArtwork[name]||'';
  return '';
 }
 function imageMarkup(kind,name){
@@ -131,4 +101,4 @@ function closeModal(){modalBg.classList.remove('open');document.body.style.overf
 document.addEventListener('click',e=>{const c=e.target.closest('.card[data-kind]');if(c)openModal(c.dataset.kind,decodeURIComponent(c.dataset.name))});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});renderFruits();renderSkins();renderPasses();
 </script>
-</body></html> 
+</body></html>
