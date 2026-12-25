@@ -51,23 +51,45 @@ function fruitSlug(name){return name.toLowerCase().replace(/[^a-z0-9]+/g,'-').re
 const wikiFile=(file)=>'https://blox-fruits.fandom.com/wiki/Special:FilePath/'+encodeURIComponent(file);
 const fruitWikiFile=(name)=>wikiFile(name+' Fruit.png');
 const skinArtwork={
-'Frostbound Dragon (North)':'Dragon (West) Fruit.png','Ravenous Venom':'Venom Fruit.png','Snow Leopard Tiger':'Tiger Fruit.png',
-'Daydream Portal':'Portal Fruit.png','Sundown Dark':'Dark Fruit.png','Moonstone Ice':'Ice Fruit.png','Bluesteel Rocket':'Rocket Fruit.png',
-'Rabid Dog Blade':'Rabid Skin.png','Doghouse (Frame Break)':'Doghouse (Frame Break) Profile Background.png',
-'Vibe (Frame Break)':'Vibes (Frame Break) Profile Background.png','Galaxy Empyrean Kitsune':'Empyrean Fruit (Galaxy).png',
-'Crimson Kitsune':'Empyrean Fruit.png','Ember West Dragon':'Ember Dragon Fruit (West).png','Parrot':'ParrotMug.png',
-'Meme-Meme Fruit':'Meme Fruit.png','Purple Lightning':'Purple Lightning Fruit.png','Arcsteel Magnet':'Arcsteel Magnet Fruit.png',
-'Super Spirit Pain':'Super Spirit Pain Fruit.png','Runic Fiend Yeti':'Fiend Fruit.png','Divine Portal':'Divine Portal Fruit.png',
-'Dog Blade':'Dog Blade.png','Red Lightning':'Red Lightning Fruit.png','Fiend Yeti':'Fiend Fruit.png','Werewolf':'Werewolf Fruit.png',
-'Celestial Pain':'Celestial Fruit.png','Sadness Pain':'Sadness Fruit.png','Yellow Lightning':'Yellow Lightning Fruit.png',
-'Green Lightning':'Green Lightning Fruit.png','Starlight Gravity':'Starlight Gravity Fruit.png','Azura Bomb':'Azura Bomb Fruit.png',
-'Nuclear Bomb':'Nuclear Bomb Fruit.png','Thermite Bomb':'Thermite Bomb Fruit.png','Frustration Pain':'Frustration Fruit.png',
-'Eagle Matrix':'Matrix Eagle Fruit.png','Eagle Requiem':'Requiem Eagle Fruit.png','Rose Quartz Diamond':'Rose Quartz Diamond Fruit.png',
-'Emerald Diamond':'Emerald Diamond Fruit.png','Ruby Diamond':'Ruby Diamond Fruit.png','Torment Pain':'Torment Fruit.png',
-'Scarlet Ghost':'Scarlet Ghost Fruit.png','Eagle Glacier':'Glacier Eagle Fruit.png','Celebration Bomb':'Celebration Bomb Fruit.png',
-'Topaz Diamond':'Topaz Diamond Fruit.png','Lime Blade':'Lime Blade Fruit.png','Hellfire Gas':'Hellfire Fruit.png',
-'Permanent Dragon Token':'Dragon Token (Permanent).png','Dragon Token':'Dragon Token (Physical).png',
-'Eclipse':'Dragon (West) Eclipse.png','Orange Portal':'Portal Fruit.png'
+'Doghouse (Frame Break)':'Doghouse (Frame Break) Profile Background.png',
+'Vibe (Frame Break)':'Vibes (Frame Break) Profile Background.png',
+'Galaxy Empyrean Kitsune':'Empyrean Fruit (Galaxy).png',
+'Crimson Kitsune':'Empyrean Fruit.png',
+'Ember West Dragon':'Ember Dragon Fruit (West).png',
+'Parrot':'ParrotMug.png',
+'Meme-Meme Fruit':'Meme Fruit.png',
+'Purple Lightning':'Purple Lightning Fruit.png',
+'Arcsteel Magnet':'Arcsteel Magnet Fruit.png',
+'Super Spirit Pain':'Super Spirit Pain Fruit.png',
+'Runic Fiend Yeti':'Runic Fiend Fruit.png',
+'Divine Portal':'Divine Portal Fruit.png',
+'Red Lightning':'Red Lightning Fruit.png',
+'Fiend Yeti':'Fiend Fruit.png',
+'Werewolf':'Werewolf Fruit.png',
+'Celestial Pain':'Celestial Fruit.png',
+'Sadness Pain':'Sadness Fruit.png',
+'Yellow Lightning':'Yellow Lightning Fruit.png',
+'Green Lightning':'Green Lightning Fruit.png',
+'Starlight Gravity':'Starlight Gravity Fruit.png',
+'Azura Bomb':'Azura Bomb Fruit.png',
+'Nuclear Bomb':'Nuclear Bomb Fruit.png',
+'Thermite Bomb':'Thermite Bomb Fruit.png',
+'Frustration Pain':'Frustration Fruit.png',
+'Eagle Matrix':'Matrix Eagle Fruit.png',
+'Eagle Requiem':'Requiem Eagle Fruit.png',
+'Rose Quartz Diamond':'Rose Quartz Diamond Fruit.png',
+'Emerald Diamond':'Emerald Diamond Fruit.png',
+'Ruby Diamond':'Ruby Diamond Fruit.png',
+'Torment Pain':'Torment Fruit.png',
+'Scarlet Ghost':'Scarlet Ghost Fruit.png',
+'Eagle Glacier':'Glacier Eagle Fruit.png',
+'Celebration Bomb':'Celebration Bomb Fruit.png',
+'Topaz Diamond':'Topaz Diamond Fruit.png',
+'Lime Blade':'Lime Blade Fruit.png',
+'Hellfire Gas':'Hellfire Fruit.png',
+'Permanent Dragon Token':'Dragon Token (Permanent).png',
+'Dragon Token':'Dragon Token (Physical).png',
+'Eclipse':'Dragon (West) Eclipse.png'
 };
 const passArtwork={
 '2x Money':'BadgeMoneyx2.png','2x Mastery':'BadgeMasteryx2.png','2x Boss Drops':'BadgeBossDrops.png',
@@ -89,12 +111,13 @@ const skinBase={
 function artworkURL(kind,name){
  if(kind==='fruit') return 'https://fruityblox.com/images/fruits/'+fruitSlug(name)+'.webp';
  if(kind==='pass') return wikiFile(passArtwork[name]||'BadgeFruitNotifier.png');
- if(kind==='skin') return wikiFile(skinArtwork[name]||((skinBase[name]||name)+' Fruit.png'));
+ if(kind==='skin') return skinArtwork[name]?wikiFile(skinArtwork[name]):'';
  return '';
 }
 function imageMarkup(kind,name){
  const primary=artworkURL(kind,name);
  const fallback=kind==='fruit'?wikiFile(name+' Fruit.png'):'';
+ if(!primary) return `<div class="art image-missing" role="img" aria-label="${name} artwork unavailable"></div>`;
  return `<div class="art"><img src="${primary}" alt="${name} in-game artwork" loading="lazy" ${fallback?`data-fallback="${fallback}"`:''} onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.removeAttribute('data-fallback')}else{this.style.display='none';this.parentElement.classList.add('image-missing')}"></div>`;
 }
 function cardHTML(name,sub,unusedEmoji,value,tag,kind){const art=imageMarkup(kind,name);return `<button class="card" data-kind="${kind}" data-name="${encodeURIComponent(name)}"><div class="card-top">${art}<span class="tag">${tag}</span></div><h3>${name}</h3><div class="muted">${sub}</div><div class="value"><b>${value}</b><span>DETAILS ↗</span></div></button>`}
