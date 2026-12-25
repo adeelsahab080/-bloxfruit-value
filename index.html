@@ -1,186 +1,63 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Blox Fruits Value Hub</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101014">
+<title>Blox Fruits Values | Khan Sahab</title>
 <style>
-:root{--bg:#080d18;--panel:#111b2d;--panel2:#17243a;--text:#f3f6ff;--muted:#9baac2;--cyan:#39dcff;--purple:#a879ff;--green:#51e6a5}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at top,#17264a 0,#080d18 48%);color:var(--text);font-family:Arial,sans-serif}
-header{padding:28px 16px 22px;text-align:center;background:linear-gradient(120deg,#14284a,#251448,#102c43);border-bottom:1px solid #344b70}
-.logo{font-size:12px;letter-spacing:4px;color:var(--cyan);font-weight:bold}
-h1{font-size:clamp(28px,7vw,48px);margin:12px 0 8px;text-shadow:0 0 24px #4b8dff}
-header p{color:#c5d3e9;margin:0}
-.wrap{max-width:1150px;margin:auto;padding:18px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
-.stat,.panel{background:linear-gradient(145deg,#14213a,#0e1728);border:1px solid #293d5d;border-radius:15px;padding:16px}
-.stat strong{display:block;color:var(--cyan);font-size:22px}
-.stat span{font-size:12px;color:var(--muted)}
-nav{display:flex;gap:8px;overflow-x:auto;padding:8px 0 16px}
-nav a,.btn{white-space:nowrap;text-decoration:none;color:white;background:#1c2b45;border:1px solid #354d72;border-radius:10px;padding:11px 15px;font-weight:bold;font-size:13px}
-nav a:hover,.btn:hover{background:#344b72}
-h2{font-size:21px;margin:8px 0 14px}
-h2 span{color:var(--cyan)}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.tile{background:linear-gradient(145deg,#172742,#10192b);border:1px solid #2b4264;border-radius:14px;padding:16px}
-.tile h3{margin:0 0 7px}
-.tile p{font-size:13px;color:var(--muted);line-height:1.5}
-.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.btn.primary{background:linear-gradient(100deg,#087eae,#6744bd);border:0}
-.notice{color:#c1cce0;font-size:12px;line-height:1.6;margin:12px 0}
-iframe{width:100%;height:760px;border:1px solid #344b70;border-radius:14px;background:#fff}
-label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}
-input{width:100%;padding:13px;background:#080f1d;border:1px solid #354b6c;border-radius:9px;color:white;font-size:16px}
-.calcgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.result{margin-top:14px;padding:15px;border-radius:12px;background:#0a1725;border:1px solid #2d5270}
-.result strong{color:var(--green);font-size:22px}
-footer{text-align:center;color:#8192ad;padding:30px 12px;font-size:12px}
-@media(max-width:600px){.stats{gap:7px}.stat{padding:12px 8px}.stat strong{font-size:18px}.stat span{font-size:10px}.grid,.calcgrid{grid-template-columns:1fr}iframe{height:700px}}
+:root{--bg:#101014;--panel:#1a1a20;--panel2:#22222a;--line:#303039;--text:#f4f4f7;--muted:#a6a6b2;--accent:#b8f36b;--purple:#a98bff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+header{border-bottom:1px solid var(--line);background:linear-gradient(120deg,#191923,#171a18);padding:22px 16px}
+.wrap{max-width:1180px;margin:auto;padding:0 16px}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.brand{font-weight:900;letter-spacing:1px;font-size:19px}.brand span{color:var(--accent)}
+nav{display:flex;gap:7px;flex-wrap:wrap}nav a,.pill{color:#ddd;text-decoration:none;padding:9px 12px;border:1px solid var(--line);border-radius:9px;font-size:13px;background:#202027}
+nav a:hover,.pill.active{border-color:var(--accent);color:var(--accent)}
+.hero{padding:35px 0 22px}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:2.5px;font-weight:800}
+h1{font-size:clamp(32px,6vw,56px);line-height:1.02;margin:10px 0}.hero p{color:var(--muted);max-width:650px;line-height:1.6;margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 26px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px}.stat b{display:block;font-size:24px;color:var(--accent)}.stat small{color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin:30px 0 14px}.section-head h2{margin:0;font-size:23px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.toolbar{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:10px;background:var(--panel);border:1px solid var(--line);padding:13px;border-radius:13px;margin-bottom:14px}
+input,select{width:100%;background:#111116;color:var(--text);border:1px solid #383842;border-radius:9px;padding:12px;font-size:14px;outline:none}input:focus,select:focus{border-color:var(--accent)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tabs button,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 14px;border-radius:9px;cursor:pointer;font-weight:700;text-decoration:none;font-size:13px}.tabs button.active,.btn.primary{background:var(--accent);color:#151515;border-color:var(--accent)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.item{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px;min-width:0}.item-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.rarity{font-size:10px;color:var(--purple);font-weight:800;text-transform:uppercase;letter-spacing:1px}.item h3{font-size:17px;margin:12px 0 5px}.item .value{font-size:23px;font-weight:900;color:var(--accent)}.meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px;margin-top:10px}.item a{display:inline-block;margin-top:12px;color:var(--accent);font-size:12px;text-decoration:none}
+.callout{background:linear-gradient(120deg,#20291d,#22202c);border:1px solid #45513a;border-radius:14px;padding:18px;margin:25px 0}.callout p{color:var(--muted);font-size:13px;line-height:1.6}
+.links{display:flex;gap:8px;flex-wrap:wrap}.note{color:var(--muted);font-size:12px;line-height:1.6}
+footer{border-top:1px solid var(--line);margin-top:35px;padding:25px 16px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:800px){.cards{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.stats{gap:7px}.stat{padding:12px 8px}.stat b{font-size:19px}.stat small{font-size:10px}.toolbar{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.brand{font-size:16px}}
 </style>
 </head>
 <body>
-<header>
-  <div class="logo">THE ULTIMATE TRADING DATABASE</div>
-  <h1>⚡ BLOX FRUITS VALUE HUB</h1>
-  <p>Check values • Compare trades • Build your inventory</p>
-</header>
-
+<header><div class="wrap">
+ <div class="top"><div class="brand">KHAN <span>SAHAB</span> · BLOX FRUITS</div>
+ <nav><a href="#values">Values</a><a href="#fruits">Fruits</a><a href="#skins">Skins</a><a href="#passes">Gamepasses</a></nav></div>
+ <div class="hero"><div class="eyebrow">COMMUNITY TRADING VALUE TRACKER</div><h1>Know the value.<br><span style="color:var(--accent)">Make better trades.</span></h1><p>Check physical and permanent fruit values, limited skins and gamepasses. Search items and open the live community value sources before trading.</p></div>
+</div></header>
 <main class="wrap">
-  <div class="stats">
-    <div class="stat"><strong>43+</strong><span>Physical Fruits</span></div>
-    <div class="stat"><strong>49+</strong><span>Skins & Limiteds</span></div>
-    <div class="stat"><strong>9+</strong><span>Gamepasses</span></div>
+ <div class="stats"><div class="stat"><b>43</b><small>Fruits listed</small></div><div class="stat"><b>49</b><small>Skins & limiteds</small></div><div class="stat"><b>9</b><small>Gamepasses</small></div></div>
+ <section id="values">
+  <div class="section-head"><div><h2>Value list</h2><p>Browse categories and find the item you want.</p></div><span class="note">Community values · check source for latest price</span></div>
+  <div class="toolbar"><input id="search" placeholder="Search fruits, skins or gamepasses…" oninput="filterItems()"><select id="category" onchange="filterItems()"><option value="all">All categories</option><option value="fruit">Fruits</option><option value="skin">Skins</option><option value="pass">Gamepasses</option></select><select id="sort" onchange="filterItems()"><option value="az">Name: A–Z</option><option value="za">Name: Z–A</option></select></div>
+  <div class="tabs"><button class="active" onclick="setType('all',this)">All items</button><button onclick="setType('regular',this)">Regular</button><button onclick="setType('permanent',this)">Permanent</button></div>
+  <div class="cards" id="cards">
+   <article class="item" data-name="Dragon West" data-category="fruit"><div class="item-top"><span class="rarity">Mythical · Fruit</span><span class="note">Regular / Perm</span></div><h3>Dragon (West)</h3><div class="value">Check live value</div><div class="meta"><span>Demand & trend</span><span>Live source</span></div><a href="https://bloxfruitsvalues.com/value-list/fruits" target="_blank" rel="noopener">Open fruit values ↗</a></article>
+   <article class="item" data-name="Dragon East" data-category="fruit"><div class="item-top"><span class="rarity">Mythical · Fruit</span><span class="note">Regular / Perm</span></div><h3>Dragon (East)</h3><div class="value">Check live value</div><div class="meta"><span>Demand & trend</span><span>Live source</span></div><a href="https://bloxfruitsvalues.com/value-list/fruits" target="_blank" rel="noopener">Open fruit values ↗</a></article>
+   <article class="item" data-name="Kitsune" data-category="fruit"><div class="item-top"><span class="rarity">Mythical · Fruit</span><span class="note">Regular / Perm</span></div><h3>Kitsune</h3><div class="value">Check live value</div><div class="meta"><span>Demand & trend</span><span>Live source</span></div><a href="https://bloxfruitsvalues.com/value-list/fruits" target="_blank" rel="noopener">Open fruit values ↗</a></article>
+   <article class="item" data-name="Limited skins" data-category="skin"><div class="item-top"><span class="rarity">Limited</span><span class="note">Collectible</span></div><h3>Limited Skins</h3><div class="value">Check live value</div><div class="meta"><span>Demand & trend</span><span>Live source</span></div><a href="https://bloxfruitsvalues.com/value-list/skins" target="_blank" rel="noopener">Open skin values ↗</a></article>
+   <article class="item" data-name="Fruit Notifier" data-category="pass"><div class="item-top"><span class="rarity">Gamepass</span><span class="note">Permanent</span></div><h3>Fruit Notifier</h3><div class="value">Check live value</div><div class="meta"><span>Demand & trend</span><span>Live source</span></div><a href="https://bloxfruitsvalues.com/value-list/gamepasses" target="_blank" rel="noopener">Open gamepass values ↗</a></article>
+   <article class="item" data-name="Dark Blade" data-category="pass"><div class="item-top"><span class="rarity">Gamepass</span><span class="note">Permanent</span></div><h3>Dark Blade</h3><div class="value">Check live value</div><div class="meta"><span>Demand & trend</span><span>Live source</span></div><a href="https://bloxfruitsvalues.com/value-list/gamepasses" target="_blank" rel="noopener">Open gamepass values ↗</a></article>
   </div>
-
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#values">Value List</a>
-    <a href="#fruits">Fruits</a>
-    <a href="#skins">Limited Skins</a>
-    <a href="#passes">Gamepasses</a>
-    <a href="#calculator">Trade Calculator</a>
-  </nav>
-
-  <section id="home" class="panel">
-    <h2>🔥 Welcome to <span>Value Hub</span></h2>
-    <p class="notice">Your Blox Fruits trading companion. Browse fruit values, limited skins, gamepasses and compare trade offers.</p>
-    <div class="actions">
-      <a class="btn primary" href="#values">Explore Values</a>
-      <a class="btn" href="#calculator">Open Calculator</a>
-    </div>
-  </section>
-
-  <section id="values" style="margin-top:24px">
-    <h2>🌐 Live Community <span>Value List</span></h2>
-    <p class="notice">The complete value list is provided by an external community source. If it does not load below, use the category links.</p>
-    <div class="actions">
-      <a class="btn primary" href="https://permbuy.com/values" target="_blank" rel="noopener">Open All 135 Items ↗</a>
-      <a class="btn" href="https://bloxfruitsvalues.com/value-list/fruits" target="_blank" rel="noopener">Fruit Values ↗</a>
-      <a class="btn" href="https://bloxfruitsvalues.com/value-list/skins" target="_blank" rel="noopener">Skin Values ↗</a>
-      <a class="btn" href="https://bloxfruitsvalues.com/value-list/gamepasses" target="_blank" rel="noopener">Gamepass Values ↗</a>
-    </div>
-    <div style="margin-top:14px">
-      <iframe src="https://permbuy.com/values" title="Blox Fruits community value list" loading="lazy"></iframe>
-    </div>
-  </section>
-
-  <section id="fruits" style="margin-top:26px">
-    <h2>🍎 <span>Fruits</span></h2>
-    <div class="grid">
-      <div class="tile"><h3>Physical Fruits</h3><p>Browse the community values for all physical fruits, from common to mythical.</p><a class="btn primary" href="https://bloxfruitsvalues.com/value-list/fruits" target="_blank" rel="noopener">View 43 Fruits ↗</a></div>
-      <div class="tile"><h3>Permanent Fruits</h3><p>Check permanent fruit trading values and compare them with physical fruits.</p><a class="btn" href="https://permbuy.com/values" target="_blank" rel="noopener">View Permanent Values ↗</a></div>
-    </div>
-  </section>
-
-  <section id="skins" style="margin-top:26px">
-    <h2>💎 <span>Limited Skins</span></h2>
-    <div class="tile">
-      <h3>Limited & Collectible Skins</h3>
-      <p>Check the latest community estimates for collectible skins and limited items.</p>
-      <a class="btn primary" href="https://bloxfruitsvalues.com/value-list/skins" target="_blank" rel="noopener">Explore Skin Values ↗</a>
-    </div>
-  </section>
-
-  <section id="passes" style="margin-top:26px">
-    <h2>🎟️ <span>Gamepasses</span></h2>
-    <div class="tile">
-      <h3>Gamepass Trading Values</h3>
-      <p>Check values for Fruit Notifier, Dark Blade, 2x Money, 2x Mastery and other gamepasses.</p>
-      <a class="btn primary" href="https://bloxfruitsvalues.com/value-list/gamepasses" target="_blank" rel="noopener">Explore Gamepasses ↗</a>
-    </div>
-  </section>
-
-  <section id="calculator" style="margin-top:26px">
-    <h2>⚖️ Trade <span>Calculator</span></h2>
-    <div class="panel">
-      <p class="notice">Enter the values of the items on each side. You can add multiple items together. Values should use the same unit (for example, millions or billions).</p>
-      <div class="calcgrid">
-        <div>
-          <h3>🟦 Your Offer</h3>
-          <label>Item 1 value</label><input type="number" id="a1" placeholder="Example: 30000000" min="0">
-          <label>Item 2 value</label><input type="number" id="a2" placeholder="Optional" min="0">
-          <label>Item 3 value</label><input type="number" id="a3" placeholder="Optional" min="0">
-        </div>
-        <div>
-          <h3>🟪 Their Offer</h3>
-          <label>Item 1 value</label><input type="number" id="b1" placeholder="Example: 30000000" min="0">
-          <label>Item 2 value</label><input type="number" id="b2" placeholder="Optional" min="0">
-          <label>Item 3 value</label><input type="number" id="b3" placeholder="Optional" min="0">
-        </div>
-      </div>
-      <div class="actions">
-        <button class="btn primary" onclick="calculate()">Calculate Trade</button>
-        <button class="btn" onclick="resetCalc()">Reset</button>
-      </div>
-      <div class="result" id="result" aria-live="polite">Enter values to compare your trade.</div>
-    </div>
-  </section>
-
-  <section class="panel" style="margin-top:24px">
-    <h2>📊 Value Updates</h2>
-    <p class="notice">Community values can change with demand and trading activity. This website links to external value sources; it does not independently verify or automatically store their updates.</p>
-    <p class="notice">Last source check: 25 December 2026. Always check the linked list before making a trade.</p>
-  </section>
+  <p class="note" id="empty" style="display:none">No matching items. Try another search.</p>
+ </section>
+ <div class="callout"><h2>⚖️ Trade calculator & live values</h2><p>For accurate current values, use the live community list. Values are estimates and can change with demand. This fan-made site does not copy or claim ownership of the source site's data.</p><div class="links"><a class="btn primary" href="https://bloxfruitsvalues.com/value-list/fruits" target="_blank" rel="noopener">Fruit values ↗</a><a class="btn" href="https://bloxfruitsvalues.com/value-list/skins" target="_blank" rel="noopener">Skin values ↗</a><a class="btn" href="https://bloxfruitsvalues.com/value-list/gamepasses" target="_blank" rel="noopener">Gamepasses ↗</a><a class="btn" href="https://permbuy.com/values" target="_blank" rel="noopener">Perm values ↗</a><a class="btn" href="https://bloxfruitsvalues.com/calculator" target="_blank" rel="noopener">Trade calculator ↗</a></div></div>
+ <section id="fruits"><div class="section-head"><h2>🍎 Fruits</h2></div><p class="note">Physical and permanent fruit values, rarity, demand and trends.</p></section>
+ <section id="skins"><div class="section-head"><h2>💎 Limited skins</h2></div><p class="note">Collectible skins and limited items value list.</p></section>
+ <section id="passes"><div class="section-head"><h2>🎟️ Gamepasses</h2></div><p class="note">Gamepass trading value list.</p></section>
 </main>
-
-<footer>
-  BLOX FRUITS VALUE HUB • Fan-made community website<br>
-  Not affiliated with Roblox or the Blox Fruits developers.<br>
-  Values are estimates, not official prices.
-</footer>
-
+<footer>Fan-made Blox Fruits value website · Not affiliated with Roblox or the Blox Fruits developers.<br>Always verify community values before trading.</footer>
 <script>
-function total(ids){
-  return ids.reduce((sum,id)=>{
-    const value=Number(document.getElementById(id).value);
-    return sum+(Number.isFinite(value)&&value>0?value:0);
-  },0);
-}
-function formatValue(n){
-  if(n>=1e9)return (n/1e9).toFixed(2)+"B";
-  if(n>=1e6)return (n/1e6).toFixed(2)+"M";
-  if(n>=1e3)return (n/1e3).toFixed(2)+"K";
-  return n.toLocaleString();
-}
-function calculate(){
-  const yours=total(["a1","a2","a3"]);
-  const theirs=total(["b1","b2","b3"]);
-  const result=document.getElementById("result");
-  if(yours===0||theirs===0){
-    result.textContent="Please enter at least one value on both sides.";
-    return;
-  }
-  const difference=theirs-yours;
-  const percent=Math.abs(difference)/Math.max(yours,theirs)*100;
-  let verdict=difference>0?"Their offer is higher":difference<0?"Your offer is higher":"Both offers are equal";
-  result.innerHTML="<strong>"+verdict+"</strong><br><br>Your offer: "+formatValue(yours)+"<br>Their offer: "+formatValue(theirs)+"<br>Difference: "+formatValue(Math.abs(difference))+" ("+percent.toFixed(1)+"%)<br><small>Use demand and current community values too. This calculator only compares the numbers entered.</small>";
-}
-function resetCalc(){
-  document.querySelectorAll("#calculator input").forEach(input=>input.value="");
-  document.getElementById("result").textContent="Enter values to compare your trade.";
-}
+let itemType='all';
+function setType(type,button){itemType=type;document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));button.classList.add('active');filterItems()}
+function filterItems(){const q=document.getElementById('search').value.toLowerCase(),cat=document.getElementById('category').value,sort=document.getElementById('sort').value;let items=[...document.querySelectorAll('.item')];items.sort((a,b)=>sort==='za'?b.dataset.name.localeCompare(a.dataset.name):a.dataset.name.localeCompare(b.dataset.name));items.forEach(el=>{const match=el.dataset.name.toLowerCase().includes(q),category=cat==='all'||el.dataset.category===cat;el.style.display=match&&category?'block':'none'});document.getElementById('empty').style.display=items.some(el=>el.style.display!=='none')?'none':'block'}
 </script>
-</body>
-</html>
+</body></html>
